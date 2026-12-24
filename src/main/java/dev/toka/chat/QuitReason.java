@@ -9,7 +9,8 @@ public enum QuitReason {
 
     public static QuitReason of(String raw) {
         if (raw == null) return OTHER;
-        if (raw.equals("Disconnected from Server")) return DISCONNECT;
+        // A server set to Traditional Chinese gives the translated sentence
+        if (raw.equals("Disconnected from Server") || raw.equals("與伺服器失去連線")) return DISCONNECT;
         if (raw.equals("Timed out")) return TIMEOUT;
         if (raw.startsWith("Transferred to ")) return TRANSFER;
         if (raw.startsWith("Kicked")) return KICKED;

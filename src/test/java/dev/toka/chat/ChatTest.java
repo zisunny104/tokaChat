@@ -11,6 +11,7 @@ import static org.junit.Assert.*;
 public class ChatTest {
     @Test public void leavingReasonsAreSortedByTheCoresOwnWords() {
         assertEquals(QuitReason.DISCONNECT, QuitReason.of("Disconnected from Server"));
+        assertEquals(QuitReason.DISCONNECT, QuitReason.of("與伺服器失去連線"));
         assertEquals(QuitReason.TIMEOUT, QuitReason.of("Timed out"));
         assertEquals(QuitReason.TRANSFER, QuitReason.of("Transferred to 1.2.3.4:19132"));
         assertEquals(QuitReason.KICKED, QuitReason.of("Kicked by admin Reason: spam"));
