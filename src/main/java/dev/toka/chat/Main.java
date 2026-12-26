@@ -41,12 +41,10 @@ public final class Main extends PluginBase implements Listener {
         var section = config.getSection("transfers");
         for (String address : section.getKeys(false)) transfers.put(address, section.getString(address));
         getServer().getPluginManager().registerEvents(this, this);
-        instance = this;
         listenDiscord();
     }
 
     private boolean listeningDiscord;
-    private static volatile Main instance;
 
     /** What a linked Discord user writes in the chat channel is shown in the game, and repeated in the channel in the game's style. */
     private void listenDiscord() {
@@ -77,7 +75,6 @@ public final class Main extends PluginBase implements Listener {
     }
 
     @Override public void onDisable() {
-        instance = null;
         listeningDiscord = false;
         links.stopListeningDiscord(getName());
     }

@@ -8,10 +8,10 @@
 
 ## 主要功能
 
-- **聊天格式**：名稱前顯示名牌。
+- **聊天格式**：`[所在區域]名牌>>內容`；不在任何區域時顯示「領外-世界」。
 - **進出訊息**：首次加入、加入、離開，依離開原因顯示不同文字。
 - **死亡訊息**：依死因顯示。
-- **Discord 互通**：聊天、進出、死亡訊息送到 Discord，聊天頻道的發言也顯示在遊戲內。
+- **Discord 互通**：聊天、進出、死亡訊息送到 Discord，已綁定帳號的 Discord 使用者在聊天頻道的發言會顯示在遊戲內，頻道中的原訊息會刪除，改以遊戲的格式重送。
 
 ## 權限
 
@@ -19,19 +19,17 @@
 | --- | --- | --- |
 | `tokachat.speak` | 在聊天中發言 | 所有人 |
 
-沒有玩家指令。
-
 ## 設定 config.yml
 
 修改後重新啟動。訊息文字在語系檔。
 
-| key | 說明 |
-| --- | --- |
-| `language` | 訊息語言 |
-| `server-name` | 進出訊息中的伺服器名稱 |
-| `discord.chat`、`presence`、`deaths`、`inbound` | 各項 Discord 轉送開關 |
-| `discord.emoji-as-text` | 遊戲字型無法顯示的表情符號改成名稱 |
-| `transfers` | 轉移伺服器時，位址對應的顯示名稱 |
+| key | 預設 | 說明 |
+| --- | --- | --- |
+| `language` | `zh-TW` | 訊息語言 |
+| `server-name` | `幻月服` | 進出訊息中的伺服器名稱 |
+| `discord.chat`、`presence`、`deaths`、`inbound` | `true` | 各項 Discord 轉送開關 |
+| `discord.emoji-as-text` | `true` | 遊戲字型無法顯示的表情符號改成名稱 |
+| `transfers` | 空 | 轉移伺服器時，位址對應的顯示名稱 |
 
 ## 依賴
 
@@ -71,7 +69,7 @@ Set `language: en-US` in `config.yml` for English in-game text.
 |---|---|
 | `tokachat.speak` | Permission to talk in chat (everyone by default) |
 | `server-name` | Server name shown in join and quit messages |
-| `discord.*` | Switches for forwarding chat, presence and deaths, showing Discord messages in game, and emoji as text |
+| `discord.*` | Switches for forwarding chat, presence and deaths, showing messages of linked Discord users in game (the original is deleted and repeated in the game's style), and emoji as text |
 | `transfers` | Display names for transfer addresses |
 
 There are no player commands. Restart after changing `config.yml`.
